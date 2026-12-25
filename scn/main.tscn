@@ -1,0 +1,609 @@
+[gd_scene load_steps=19 format=2]
+
+[ext_resource path="res://res/theme.tres" type="Theme" id=1]
+[ext_resource path="res://res/fnt/fnt_tape.tres" type="DynamicFont" id=2]
+[ext_resource path="res://gd/parser.gd" type="Script" id=3]
+[ext_resource path="res://gd/input.gd" type="Script" id=4]
+[ext_resource path="res://gd/translate.gd" type="Script" id=5]
+[ext_resource path="res://scn/main.res/render.tape.gd" type="Script" id=6]
+[ext_resource path="res://gd/format.gd" type="Script" id=7]
+[ext_resource path="res://scn/main.res/render.text.gd" type="Script" id=8]
+[ext_resource path="res://gd/dict.gd" type="Script" id=9]
+[ext_resource path="res://scn/main.res/btn.min.gd" type="Script" id=10]
+[ext_resource path="res://scn/main.res/submit.gd" type="Script" id=11]
+[ext_resource path="res://scn/main.res/panel.find.gd" type="Script" id=12]
+[ext_resource path="res://scn/main.res/rawtext.gd" type="Script" id=13]
+[ext_resource path="res://scn/main.res/quitapp.gd" type="Script" id=14]
+[ext_resource path="res://scn/main.res/inputenabler.gd" type="Script" id=15]
+[ext_resource path="res://scn/main.res/btn.addword.gd" type="Script" id=16]
+[ext_resource path="res://scn/main.res/btn.rmword.gd" type="Script" id=17]
+[ext_resource path="res://scn/main.res/menu.gd" type="Script" id=18]
+
+[node name="Main" type="CanvasLayer"]
+
+[node name="Dict" type="Node" parent="."]
+script = ExtResource( 9 )
+
+[node name="Formatter" type="Node" parent="."]
+script = ExtResource( 7 )
+
+[node name="Parser" type="Node" parent="."]
+script = ExtResource( 3 )
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource( 4 )
+
+[node name="Translator" type="Node" parent="."]
+script = ExtResource( 5 )
+
+[node name="CapOnStart" type="Node" parent="."]
+
+[node name="Submit" type="Node" parent="."]
+script = ExtResource( 11 )
+_TextPath = NodePath("../PanelText/TextArea")
+_RespectElements = [ NodePath("../ModalFind"), NodePath("../ModalMenu"), NodePath("../ModalQuit") ]
+
+[node name="InputEnabler" type="Node" parent="."]
+script = ExtResource( 15 )
+
+[node name="PanelTopBar" type="Panel" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -230.0
+margin_bottom = 40.0
+theme = ExtResource( 1 )
+
+[node name="ButtonMenu" type="Button" parent="PanelTopBar"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -70.0
+margin_bottom = 40.0
+rect_pivot_offset = Vector2( -10, 50 )
+text = " Menu "
+
+[node name="ButtonMin" type="Button" parent="PanelTopBar"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -230.0
+margin_right = -190.0
+margin_bottom = 40.0
+rect_pivot_offset = Vector2( -10, 50 )
+text = "_"
+script = ExtResource( 10 )
+
+[node name="PanelText" type="Panel" parent="."]
+self_modulate = Color( 0.784314, 0.784314, 0.784314, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = -230.0
+theme = ExtResource( 1 )
+
+[node name="TextArea" type="RichTextLabel" parent="PanelText"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 10.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = -10.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "This is a test."
+scroll_following = true
+script = ExtResource( 8 )
+
+[node name="PanelTape" type="ColorRect" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -230.0
+margin_top = 40.0
+theme = ExtResource( 1 )
+
+[node name="TapeArea" type="RichTextLabel" parent="PanelTape"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -220.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = -10.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_colors/default_color = Color( 0, 0, 0, 1 )
+custom_fonts/mono_font = ExtResource( 2 )
+custom_fonts/normal_font = ExtResource( 2 )
+text = "This is a test."
+scroll_following = true
+script = ExtResource( 6 )
+
+[node name="ModalFind" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+color = Color( 0, 0, 0, 0.501961 )
+script = ExtResource( 12 )
+_RespectElements = [ NodePath("../ModalMenu"), NodePath("../ModalQuit") ]
+
+[node name="SubmitRawText" type="Node" parent="ModalFind"]
+script = ExtResource( 13 )
+
+[node name="Panel" type="Panel" parent="ModalFind"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -360.0
+margin_top = -200.0
+margin_right = 360.0
+margin_bottom = 200.0
+
+[node name="LineEdit" type="LineEdit" parent="ModalFind/Panel"]
+anchor_right = 1.0
+margin_left = 10.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = 60.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ModalFind/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 10.0
+margin_top = 70.0
+margin_right = -10.0
+margin_bottom = -10.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextArea" type="RichTextLabel" parent="ModalFind/Panel/ScrollContainer"]
+margin_right = 700.0
+margin_bottom = 320.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/mono_font = ExtResource( 2 )
+custom_fonts/normal_font = ExtResource( 2 )
+script = ExtResource( 6 )
+
+[node name="ModalMenu" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+color = Color( 0, 0, 0, 0.501961 )
+script = ExtResource( 18 )
+
+[node name="ButtonQuit" type="Button" parent="ModalMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+
+[node name="PanelMain" type="Panel" parent="ModalMenu"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -160.0
+margin_right = 320.0
+margin_bottom = 160.0
+
+[node name="ButtonClose" type="Button" parent="ModalMenu/PanelMain"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -40.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = 40.0
+text = "X"
+
+[node name="ButtonAddWord" type="Button" parent="ModalMenu/PanelMain"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 10.0
+margin_top = -120.0
+margin_right = 270.0
+margin_bottom = -80.0
+text = "Add word"
+
+[node name="ButtonRemoveWord" type="Button" parent="ModalMenu/PanelMain"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 10.0
+margin_top = -60.0
+margin_right = 270.0
+margin_bottom = -20.0
+text = "Remove Word"
+
+[node name="ButtonCopyTape" type="Button" parent="ModalMenu/PanelMain"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -270.0
+margin_top = -120.0
+margin_right = -10.0
+margin_bottom = -80.0
+text = "Copy Tape"
+
+[node name="PanelAddWord" type="Panel" parent="ModalMenu"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -160.0
+margin_right = 320.0
+margin_bottom = 160.0
+
+[node name="ButtonBack" type="Button" parent="ModalMenu/PanelAddWord"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -40.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = 40.0
+text = "X"
+
+[node name="Label1" type="Label" parent="ModalMenu/PanelAddWord"]
+anchor_right = 1.0
+margin_left = 80.0
+margin_top = 20.0
+margin_right = -40.0
+margin_bottom = 60.0
+text = "Stroke to add"
+align = 1
+valign = 1
+
+[node name="LineEditStroke" type="LineEdit" parent="ModalMenu/PanelAddWord"]
+anchor_right = 1.0
+margin_left = 80.0
+margin_top = 60.0
+margin_right = -40.0
+margin_bottom = 98.0
+
+[node name="Label2" type="Label" parent="ModalMenu/PanelAddWord"]
+anchor_right = 1.0
+margin_left = 80.0
+margin_top = 140.0
+margin_right = -40.0
+margin_bottom = 180.0
+text = "Translation for the stroke"
+align = 1
+valign = 1
+
+[node name="LineEditTranslate" type="LineEdit" parent="ModalMenu/PanelAddWord"]
+anchor_right = 1.0
+margin_left = 80.0
+margin_top = 180.0
+margin_right = -40.0
+margin_bottom = 218.0
+
+[node name="ButtonAddWord" type="Button" parent="ModalMenu/PanelAddWord"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -80.0
+margin_top = -60.0
+margin_right = 80.0
+margin_bottom = -20.0
+text = "Add word"
+script = ExtResource( 16 )
+
+[node name="PanelAddWordConfirm" type="Panel" parent="ModalMenu"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -160.0
+margin_right = 320.0
+margin_bottom = 160.0
+
+[node name="Label1" type="Label" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 20.0
+margin_right = -40.0
+margin_bottom = 60.0
+text = "Stroke conflict detected"
+align = 1
+valign = 1
+
+[node name="LabelStroke" type="Label" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 60.0
+margin_right = -40.0
+margin_bottom = 100.0
+text = "<>"
+align = 1
+valign = 1
+
+[node name="Label3" type="Label" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 100.0
+margin_right = -40.0
+margin_bottom = 140.0
+text = "is already used for"
+align = 1
+valign = 1
+
+[node name="LabelTrans" type="Label" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 140.0
+margin_right = -40.0
+margin_bottom = 180.0
+text = "<>"
+align = 1
+valign = 1
+
+[node name="Label5" type="Label" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 180.0
+margin_right = -40.0
+margin_bottom = 220.0
+text = "Replace anyway?"
+align = 1
+valign = 1
+
+[node name="ButtonNo" type="Button" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 60.0
+margin_top = -80.0
+margin_right = 300.0
+margin_bottom = -40.0
+text = "No, keep the old one"
+
+[node name="ButtonYes" type="Button" parent="ModalMenu/PanelAddWordConfirm"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -300.0
+margin_top = -80.0
+margin_right = -60.0
+margin_bottom = -40.0
+text = "Yes, replace it"
+
+[node name="PanelRemoveWord" type="Panel" parent="ModalMenu"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -160.0
+margin_right = 320.0
+margin_bottom = 160.0
+
+[node name="ButtonClose" type="Button" parent="ModalMenu/PanelRemoveWord"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -40.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = 40.0
+text = "X"
+
+[node name="Label1" type="Label" parent="ModalMenu/PanelRemoveWord"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 40.0
+margin_right = -80.0
+margin_bottom = 80.0
+text = "Stroke to remove"
+align = 1
+valign = 1
+
+[node name="LineEditStroke" type="LineEdit" parent="ModalMenu/PanelRemoveWord"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 110.0
+margin_right = -80.0
+margin_bottom = 148.0
+
+[node name="ButtonRemove" type="Button" parent="ModalMenu/PanelRemoveWord"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -100.0
+margin_top = 40.0
+margin_right = 60.0
+margin_bottom = 80.0
+text = "Remove stroke"
+script = ExtResource( 17 )
+
+[node name="PanelRemoveWordConfirm" type="Panel" parent="ModalMenu"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -320.0
+margin_top = -160.0
+margin_right = 320.0
+margin_bottom = 160.0
+
+[node name="Label1" type="Label" parent="ModalMenu/PanelRemoveWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 70.0
+margin_right = -40.0
+margin_bottom = 110.0
+text = "Confirm stroke deletion"
+align = 1
+valign = 1
+
+[node name="LabelStroke" type="Label" parent="ModalMenu/PanelRemoveWordConfirm"]
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 110.0
+margin_right = -40.0
+margin_bottom = 150.0
+text = "<>"
+align = 1
+valign = 1
+
+[node name="ButtonNo" type="Button" parent="ModalMenu/PanelRemoveWordConfirm"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 60.0
+margin_top = -120.0
+margin_right = 300.0
+margin_bottom = -80.0
+text = "No, keep this word"
+
+[node name="ButtonYes" type="Button" parent="ModalMenu/PanelRemoveWordConfirm"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -300.0
+margin_top = -120.0
+margin_right = -60.0
+margin_bottom = -80.0
+text = "Yes, remove it"
+
+[node name="ModalQuit" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+color = Color( 0, 0, 0, 0.501961 )
+script = ExtResource( 14 )
+
+[node name="Panel" type="Panel" parent="ModalQuit"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -240.0
+margin_top = -140.0
+margin_right = 240.0
+margin_bottom = 140.0
+
+[node name="Label" type="Label" parent="ModalQuit/Panel"]
+anchor_right = 1.0
+margin_top = 60.0
+margin_bottom = 100.0
+text = "Confirm quitting the software?"
+align = 1
+valign = 1
+
+[node name="ButtonNo" type="Button" parent="ModalQuit/Panel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 60.0
+margin_top = -80.0
+margin_right = 180.0
+margin_bottom = -40.0
+text = " No "
+
+[node name="ButtonYes" type="Button" parent="ModalQuit/Panel"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -180.0
+margin_top = -80.0
+margin_right = -60.0
+margin_bottom = -40.0
+text = " Yes "
+
+[connection signal="NewLineBreakType" from="Dict" to="Parser" method="AddLineBreakType"]
+[connection signal="NewMaximumStrokeLength" from="Dict" to="Translator" method="SetMaximumStrokeLength"]
+[connection signal="NewTranslationDictionary" from="Dict" to="Translator" method="SetTranslationTable"]
+[connection signal="NewTranslationDictionary" from="Dict" to="ModalFind" method="SetTranslationDictionary"]
+[connection signal="NewWordAddedConflict" from="Dict" to="ModalMenu/PanelAddWordConfirm" method="show"]
+[connection signal="NewWordAddedConflictWith" from="Dict" to="ModalMenu/PanelAddWordConfirm/LabelTrans" method="set_text"]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWord" method="hide"]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWord/LineEditStroke" method="set_text" binds= [ "" ]]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWord/LineEditTranslate" method="set_text" binds= [ "" ]]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWord/ButtonAddWord" method="Clear"]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWordConfirm" method="hide"]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWordConfirm/LabelStroke" method="set_text" flags=3 binds= [ "" ]]
+[connection signal="NewWordAddedSuccessfully" from="Dict" to="ModalMenu/PanelAddWordConfirm/LabelTrans" method="set_text" flags=3 binds= [ "" ]]
+[connection signal="WordRemovedSuccessfully" from="Dict" to="ModalMenu/PanelRemoveWord" method="hide"]
+[connection signal="WordRemovedSuccessfully" from="Dict" to="ModalMenu/PanelRemoveWord/LineEditStroke" method="set_text" binds= [ "" ]]
+[connection signal="WordRemovedSuccessfully" from="Dict" to="ModalMenu/PanelRemoveWord/ButtonRemove" method="Clear"]
+[connection signal="WordRemovedSuccessfully" from="Dict" to="ModalMenu/PanelRemoveWordConfirm" method="hide"]
+[connection signal="Formatted" from="Formatter" to="PanelText/TextArea" method="_on_Formatter_Formatted"]
+[connection signal="LineAdded" from="Formatter" to="PanelText/TextArea" method="_on_Formatter_LineAdded"]
+[connection signal="LineRemoved" from="Formatter" to="PanelText/TextArea" method="_on_Formatter_LineRemoved"]
+[connection signal="StrokePopped" from="Parser" to="Translator" method="Translate"]
+[connection signal="StrokePushed" from="Parser" to="Translator" method="Translate"]
+[connection signal="StrokeIssued" from="Input" to="Parser" method="Push"]
+[connection signal="TapeIssued" from="Input" to="PanelTape/TapeArea" method="_on_Input_TapeIssued"]
+[connection signal="Translated" from="Translator" to="Formatter" method="SetLines"]
+[connection signal="ready" from="CapOnStart" to="Parser" method="Push" binds= [ "|{-|}{^}|" ]]
+[connection signal="Submitted" from="Submit" to="Parser" method="Clear"]
+[connection signal="Submitted" from="Submit" to="Parser" method="Push" flags=3 binds= [ "|{-|}{^}|" ]]
+[connection signal="Submitted" from="Submit" to="PanelTape/TapeArea" method="set_text" flags=3 binds= [ "" ]]
+[connection signal="InputDisabled" from="InputEnabler" to="Input" method="Disable"]
+[connection signal="InputDisabled" from="InputEnabler" to="Submit" method="Disable"]
+[connection signal="InputEnabled" from="InputEnabler" to="Input" method="Enable"]
+[connection signal="InputEnabled" from="InputEnabler" to="Submit" method="Enable"]
+[connection signal="pressed" from="PanelTopBar/ButtonMenu" to="ModalMenu" method="show"]
+[connection signal="pressed" from="PanelTopBar/ButtonMin" to="Submit" method="Submitted"]
+[connection signal="InsertWindowActivated" from="ModalFind" to="InputEnabler" method="Disable"]
+[connection signal="InsertWindowActivated" from="ModalFind" to="ModalFind/Panel/LineEdit" method="grab_focus" flags=3]
+[connection signal="InsertWindowActivated" from="ModalFind" to="ModalFind/Panel/LineEdit" method="set_text" flags=3 binds= [ "" ]]
+[connection signal="InsertWindowDeactivated" from="ModalFind" to="InputEnabler" method="Enable"]
+[connection signal="SameSeachTextIssued" from="ModalFind" to="ModalFind/SubmitRawText" method="SubmitText"]
+[connection signal="SearchResultsUpdated" from="ModalFind" to="ModalFind/Panel/ScrollContainer/TextArea" method="set_text"]
+[connection signal="ready" from="ModalFind" to="ModalFind" method="hide"]
+[connection signal="DirectTextSubmitted" from="ModalFind/SubmitRawText" to="Parser" method="Push"]
+[connection signal="text_entered" from="ModalFind/Panel/LineEdit" to="ModalFind" method="SetText"]
+[connection signal="MenuClosed" from="ModalMenu" to="InputEnabler" method="Enable"]
+[connection signal="MenuOpened" from="ModalMenu" to="InputEnabler" method="Disable"]
+[connection signal="ready" from="ModalMenu" to="ModalMenu" method="hide"]
+[connection signal="visibility_changed" from="ModalMenu" to="ModalMenu" method="_visibility_changed"]
+[connection signal="visibility_changed" from="ModalMenu" to="ModalMenu/PanelAddWord" method="hide"]
+[connection signal="visibility_changed" from="ModalMenu" to="ModalMenu/PanelAddWordConfirm" method="hide"]
+[connection signal="visibility_changed" from="ModalMenu" to="ModalMenu/PanelRemoveWord" method="hide"]
+[connection signal="visibility_changed" from="ModalMenu" to="ModalMenu/PanelRemoveWordConfirm" method="hide"]
+[connection signal="pressed" from="ModalMenu/ButtonQuit" to="ModalMenu" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelMain/ButtonClose" to="ModalMenu" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelMain/ButtonAddWord" to="ModalMenu/PanelAddWord" method="show"]
+[connection signal="pressed" from="ModalMenu/PanelMain/ButtonRemoveWord" to="ModalMenu/PanelRemoveWord" method="show"]
+[connection signal="pressed" from="ModalMenu/PanelMain/ButtonCopyTape" to="PanelTape/TapeArea" method="CopyTape"]
+[connection signal="pressed" from="ModalMenu/PanelMain/ButtonCopyTape" to="ModalMenu" method="hide"]
+[connection signal="ready" from="ModalMenu/PanelAddWord" to="ModalMenu/PanelAddWord" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelAddWord/ButtonBack" to="ModalMenu/PanelAddWord" method="hide"]
+[connection signal="text_changed" from="ModalMenu/PanelAddWord/LineEditStroke" to="ModalMenu/PanelAddWord/ButtonAddWord" method="SetStroke"]
+[connection signal="text_changed" from="ModalMenu/PanelAddWord/LineEditStroke" to="ModalMenu/PanelAddWordConfirm/LabelStroke" method="set_text"]
+[connection signal="text_changed" from="ModalMenu/PanelAddWord/LineEditTranslate" to="ModalMenu/PanelAddWord/ButtonAddWord" method="SetTrans"]
+[connection signal="text_changed" from="ModalMenu/PanelAddWord/LineEditTranslate" to="ModalMenu/PanelAddWordConfirm/LabelTrans" method="set_text"]
+[connection signal="AddWordSubmit" from="ModalMenu/PanelAddWord/ButtonAddWord" to="Dict" method="AddWord"]
+[connection signal="AddWordSubmitForced" from="ModalMenu/PanelAddWord/ButtonAddWord" to="Dict" method="AddWordForced"]
+[connection signal="ready" from="ModalMenu/PanelAddWordConfirm" to="ModalMenu/PanelAddWordConfirm" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelAddWordConfirm/ButtonNo" to="ModalMenu/PanelAddWordConfirm" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelAddWordConfirm/ButtonYes" to="ModalMenu/PanelAddWord/ButtonAddWord" method="AddWordForced"]
+[connection signal="pressed" from="ModalMenu/PanelAddWordConfirm/ButtonYes" to="ModalMenu/PanelAddWordConfirm" method="hide"]
+[connection signal="ready" from="ModalMenu/PanelRemoveWord" to="ModalMenu/PanelRemoveWord" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelRemoveWord/ButtonClose" to="ModalMenu/PanelRemoveWord" method="hide"]
+[connection signal="text_changed" from="ModalMenu/PanelRemoveWord/LineEditStroke" to="ModalMenu/PanelRemoveWord/ButtonRemove" method="SetStroke"]
+[connection signal="text_changed" from="ModalMenu/PanelRemoveWord/LineEditStroke" to="ModalMenu/PanelRemoveWordConfirm/LabelStroke" method="set_text"]
+[connection signal="RemoveWordSubmit" from="ModalMenu/PanelRemoveWord/ButtonRemove" to="Dict" method="RemoveWord"]
+[connection signal="pressed" from="ModalMenu/PanelRemoveWord/ButtonRemove" to="ModalMenu/PanelRemoveWordConfirm" method="show"]
+[connection signal="ready" from="ModalMenu/PanelRemoveWordConfirm" to="ModalMenu/PanelRemoveWordConfirm" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelRemoveWordConfirm/ButtonNo" to="ModalMenu/PanelRemoveWordConfirm" method="hide"]
+[connection signal="pressed" from="ModalMenu/PanelRemoveWordConfirm/ButtonYes" to="ModalMenu/PanelRemoveWord/ButtonRemove" method="RemoveWord"]
+[connection signal="CloseQuitPopup" from="ModalQuit" to="InputEnabler" method="Enable"]
+[connection signal="QuitPopup" from="ModalQuit" to="InputEnabler" method="Disable"]
+[connection signal="ready" from="ModalQuit" to="ModalQuit" method="hide"]
+[connection signal="visibility_changed" from="ModalQuit" to="ModalQuit" method="_VisibilityChanged"]
+[connection signal="pressed" from="ModalQuit/Panel/ButtonNo" to="ModalQuit" method="hide"]
+[connection signal="pressed" from="ModalQuit/Panel/ButtonYes" to="ModalQuit" method="Quit"]

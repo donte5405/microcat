@@ -1,0 +1,14 @@
+# Godot
+.godot
+.import
+
+# Godot exec
+godot
+godot.exe
+
+# Non-related
+*.zip
+
+# Dictionary
+dict.json
+
