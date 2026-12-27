@@ -12,6 +12,10 @@ var _CurrentLines := [ [] ]
 var _ObservingIndex := 0
 var _ObservingLines := [ [] ]
 
+var _TrailingWordRegex := _CompileRegex("[\\w'\\-]+[^\\w\\s]*$")
+var _TrailingNumberRegex := _CompileRegex("(\\d[\\d,]*)(\\.\\d+)?$")
+var _TrailingLettersRegex := _CompileRegex("[A-Za-z]+$")
+
 
 class Sequence extends Reference:
 	const BEL := char(7)
@@ -279,6 +283,13 @@ class Sequence extends Reference:
 		Tokenize(_token)
 
 
+static func _CompileRegex(_pattern: String) -> RegEx:
+	var _regex := RegEx.new()
+	if _regex.compile(_pattern) != OK:
+		return null
+	return _regex
+
+
 func SetLines(_translatedLines: Array) -> void:
 	var _lineCount := _translatedLines.size()
 	_ObservingLines = _translatedLines
@@ -345,8 +356,7 @@ func _Render(_sequences: Array) -> String:
 						_output = _output.insert(_lastTextStart, _space)
 
 				"retro_case":
-					_regex.compile("[\\w'\\-]+[^\\w\\s]*$")
-					var _found := _regex.search(_output)
+					var _found := _TrailingWordRegex.search(_output)
 
 					if _found:
 						var _word := _found.get_string()
@@ -362,8 +372,7 @@ func _Render(_sequences: Array) -> String:
 						_output = _textBefore + _word
 
 				"currency":
-					_regex.compile("(\\d[\\d,]*)(\\.\\d+)?$")
-					var _found := _regex.search(_output)
+					var _found := _TrailingNumberRegex.search(_output)
 					var _placeholder: int = _part.Text.find("c")
 
 					if _found and _placeholder >= 0:
@@ -453,8 +462,7 @@ func _Render(_sequences: Array) -> String:
 						_text = _marker
 
 					elif _part.OrthoAware:
-						_regex.compile("[A-Za-z]+$")
-						var _found := _regex.search(_output)
+						var _found := _TrailingLettersRegex.search(_output)
 
 						if _found:
 							_output = _output.left(_found.get_start())
