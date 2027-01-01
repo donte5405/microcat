@@ -550,7 +550,7 @@ text = " Yes "
 [connection signal="ready" from="CapOnStart" to="Parser" method="Push" binds= [ "|{-|}{^}|" ]]
 [connection signal="Submitted" from="Submit" to="Parser" method="Clear"]
 [connection signal="Submitted" from="Submit" to="Parser" method="Push" flags=3 binds= [ "|{-|}{^}|" ]]
-[connection signal="Submitted" from="Submit" to="PanelTape/TapeArea" method="set_text" flags=3 binds= [ "" ]]
+[connection signal="Submitted" from="Submit" to="PanelTape/TapeArea" method="_init" flags=3]
 [connection signal="InputDisabled" from="InputEnabler" to="Input" method="Disable"]
 [connection signal="InputDisabled" from="InputEnabler" to="Submit" method="Disable"]
 [connection signal="InputEnabled" from="InputEnabler" to="Input" method="Enable"]
